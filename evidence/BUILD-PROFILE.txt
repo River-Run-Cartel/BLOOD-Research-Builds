@@ -1,0 +1,52 @@
+profile: wall 650285.764 ms, stages 650284.525 ms, 3151 calls in 26 stages, unattributed 1.239 ms
+asks: 0 hit, 1 fresh, 0 stale
+rss: discover +11.3M -> read +58.3M -> stage +682.6M -> receipt_read +652K -> emit -3.8G -> link -8.3M -> checkout_publish +852K -> open_store +780K -> prepare +132.8M -> select +2.4M -> dispatch +3.7G -> render +1.7M -> artifact_prep +1.1M -> close +2.8G -> product_prep +480K -> nominal_labels +53.9M -> release_for_emit -3.1G
+stage                   ms      %    calls     avg ms     max ms   hits/misses       MiB    rss +/-  rss peak
+check           329061.220   50.6        1 329061.220 329061.220           0/1         -          -         -
+emit            173505.128   26.6        1 173505.128 173505.128         0/294         -      -3.8G      7.8G
+clang           106918.012   16.4        1 106918.012 106918.012         0/294         -          -         -
+close            16578.353    2.5        1  16578.353  16578.353             -         -      +2.8G      7.6G
+receipt_write    11822.998    1.8        1  11822.998  11822.998             -     748.6          -         -
+stage             7049.849    1.0        1   7049.849   7049.849             -         -    +682.6M    796.4M
+fallback_full_stage    7049.689    1.0        1   7049.689   7049.689             -         -          -         -
+release_for_emit    1715.114    0.2        1   1715.114   1715.114             -         -      -3.1G      7.5G
+link              1027.636    0.1        1   1027.636   1027.636             -         -      -8.3M    560.3M
+product_prep       604.476    0.0        1    604.476    604.476             -         -      +480K      7.5G
+nominal_labels     395.968    0.0        1    395.968    395.968             -         -     +53.9M      7.5G
+artifact_prep      382.370    0.0        1    382.370    382.370             -         -      +1.1M      4.6G
+checkout_publish     340.209    0.0        1    340.209    340.209             -     113.6      +852K      4.6G
+prepare            310.611    0.0        1    310.611    310.611             -         -    +132.8M    897.5M
+store_commit       231.965    0.0        1    231.965    231.965             -         -          -         -
+read               218.755    0.0        1    218.755    218.755             -         -     +58.3M     80.6M
+capture_read_hash     214.553    0.0     1562      0.137      4.569             -         -          -         -
+publish_catalog     199.009    0.0        1    199.009    199.009             -         -          -         -
+publish_text       137.921    0.0        1    137.921    137.921             -         -          -         -
+select              47.851    0.0        1     47.851     47.851             -         -      +2.4M    900.0M
+dispatch            32.289    0.0        1     32.289     32.289             -         -      +3.7G      5.5G
+discover            24.904    0.0        3      8.301     24.311             -         -     +11.3M     22.2M
+open_store          13.469    0.0        1     13.469     13.469             -         -      +780K     81.3M
+capture_stat         3.597    0.0     1562      0.002      0.553             -         -          -         -
+render               2.557    0.0        2      1.278      1.963             -         -      +1.7M      4.6G
+receipt_read         0.783    0.0        1      0.783      0.783             -         -      +652K     82.0M
+query check (ms): pool=320127.232 accept=6949.165 leftover=1738.037 replay=0.000 lookup=0.000 proof=0.000 producer=246.785 blocks=0 pages=0 solve_depth=40
+cache: filters read=0  splices=0  folds=0  rebases=0  ordinal bytes=60086779
+link plan bytes produced=42357905  full close passes=1 reads=257331
+emit (ms): probe=132.002 scan=8855.045 (0/70219 units) plan=5949.141 leaves=461.725 ask=37.206 ir=154014.838 glue=0.000 render=0.000 publish=3988.923 fence=3.478  fn misses: edited=0 moved=0 new=0 evicted=0 unknown=272  objs: compiled=294 local=0 backing=0 host=0/0
+slowest 10:
+  329061.220 ms  check         query wave  (1/1 roots, 0 failed, 49537 checks, 313937 producers, 27110 retries, 1 rebuilds)
+   83023.148 ms  check         instance  (72925 passes)
+   66289.870 ms  check         access  (52905 passes, 4511 unfinished (1564.758 ms))
+   43990.402 ms  check         check  (55028 passes, 5491 unfinished (3703.703 ms))
+   41326.437 ms  check         bake  (10223 passes, 4158 unfinished (1141.826 ms))
+   30478.864 ms  check         unit  (73977 passes, 3758 unfinished (493.686 ms))
+    9576.578 ms  check         expand  (2784 passes, 1035 unfinished (239.521 ms))
+    3960.275 ms  check         link plan  (6 passes, 5 unfinished (2811.448 ms))
+    3776.202 ms  check         deriver  (224 passes, 179 unfinished (1424.004 ms))
+    1958.977 ms  check         contract  (66164 passes, 7970 unfinished (268.174 ms))
+peak rss: 8038.5 MiB (8429051904 B)
+
+ok: built blood.drive.main -> /workspace/scratch/6585e67c7c55/blood-rd/blood-0.0.26-dev-323d1e3
+
+real	10m50.341s
+user	10m18.654s
+sys	2m29.263s
