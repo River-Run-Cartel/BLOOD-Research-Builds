@@ -6,6 +6,8 @@
 > [!IMPORTANT]
 > This is an unofficial, AI-assisted independent build of **unmodified** upstream compiler source. It is not an official Anomaly release, a new compiler implementation, or a claim of first-ever compilation. The official published release was v0.0.25 when this snapshot was built and when this repository was prepared.
 
+<p align="center"><img src="assets/evidence.svg" alt="Build time, scoped migration test count and SHA-256 integrity" width="100%"></p>
+
 ## Download
 
 | Artifact | Platform | Status |
@@ -42,7 +44,7 @@ On a compatible Linux x86-64 machine with the required Clang/LLD toolchain:
 ```sh
 sha256sum -c SHA256SUMS.txt
 mkdir blood-research
- tar -xzf BLOOD-0.0.26-dev-323d1e3-linux-x64.tar.gz -C blood-research
+tar -xzf BLOOD-0.0.26-dev-323d1e3-linux-x64.tar.gz -C blood-research
 cd blood-research
 export BLOOD_STD_STORE=0 BLOOD_TOOLCHAIN=local BLOOD_JOBS=1 BLOOD_OBJ_CACHE=0
 ./blood --version
